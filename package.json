@@ -1,0 +1,60 @@
+{
+  "name": "dsh-outsource-to-codebuddy",
+  "version": "0.9.0",
+  "description": "把开发任务外包给本机 CodeBuddy（ACP over stdio），在隔离 worktree 里执行并用验收命令 + 评审把关、自动返工",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "skills",
+    "docs",
+    "scripts"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "codebuddy",
+    "acp",
+    "delegate",
+    "outsource",
+    "worktree"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lcohvne-tomorin/dsh-outsource-to-codebuddy.git"
+  },
+  "homepage": "https://github.com/lcohvne-tomorin/dsh-outsource-to-codebuddy#readme",
+  "bugs": {
+    "url": "https://github.com/lcohvne-tomorin/dsh-outsource-to-codebuddy/issues"
+  },
+  "author": "lcohvne-tomorin",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "react": "^18.2.0"
+  }
+}

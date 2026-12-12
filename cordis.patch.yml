@@ -1,0 +1,35 @@
+# dsh-outsource-to-codebuddy bundle patch（§3.3 DSH 插件开发标准）
+# 用途：把开发任务外包给本机 codebuddy（ACP over stdio），worktree 隔离 + 验收命令 + 评审返工
+# 来源：https://github.com/lcohvne-tomorin/dsh-outsource-to-codebuddy
+#      安装：pnpm add github:lcohvne-tomorin/dsh-outsource-to-codebuddy#<40-hex-commit>
+#      或把本包放进 <profile>/node_modules/ 并在 profile 的 cordis.patch.yml 里插入本行的 id/name
+# 约束：host 半依赖 `tools` 服务与 git；llm 服务可选，缺失时降级为只跑验收命令
+#
+# 可移植默认：假设 `codebuddy` 已在 PATH（npm i -g @tencent-ai/codebuddy-code 之后通常如此）。
+# 如果 CLI 不在 PATH，或 Windows 上需要绕开 .cmd 包装，请在**你自己的 profile patch 层**覆盖，
+# 不要把本机绝对路径写回这个文件：
+#
+#   - id: outsource-to-codebuddy
+#     name: dsh-outsource-to-codebuddy
+#     config:
+#       command: 'C:\path\to\node.exe'
+#       args: ['C:\path\to\node_modules\@tencent-ai\codebuddy-code\bin\codebuddy', '--acp']
+#       ...（覆盖会替换整份 config，其余字段需要一并重写）
+- insert:
+    - id: outsource-to-codebuddy
+      name: dsh-outsource-to-codebuddy
+      config:
+        command: codebuddy
+        args:
+          - '--acp'
+        maxRounds: 3
+        # 默认走 codebuddy 的免费模型；换模型时改这里或调用时传 model。
+        model: hy4flash-free
+        roundTimeoutMs: 1800000
+        commandTimeoutMs: 600000
+        reviewThreshold: 8
+        reviewProvider: deepseek-official
+        reviewModel: deepseek-flash
+        keepWorktreeOnSuccess: false
+        baselineCheck: true
+        confirmModelUpgrade: true
