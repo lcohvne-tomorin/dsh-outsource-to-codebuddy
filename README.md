@@ -126,7 +126,7 @@ Loader 的覆盖会**替换整份 `config`**，所以要把其余字段一并重
 
 ## 安装与卸载
 
-**从 GitHub 安装（推荐）**，锁定 commit：
+**从 GitHub 安装**，优先锁定 release 对应的 commit（40 位 SHA 见 Releases 页；也可用标签 `#v0.9.0`）：
 
 ```bash
 pnpm add "github:lcohvne-tomorin/dsh-outsource-to-codebuddy#<40 位 commit>"
